@@ -11,6 +11,13 @@
       "provides": ["skill"]
     },
     {
+      "name": "technical-seo",
+      "source": { "source": "github", "repo": "blixxurd/technical-seo-best-practices" },
+      "description": "Cited reference for technical SEO: crawling and indexing (robots.txt, noindex, canonicalization, crawl budget), JavaScript rendering and Core Web Vitals, site architecture and internal linking, structured data, migrations and hreflang, on-page and content, and diagnosing indexing problems in Search Console. Every claim traced to a primary source (Google Search Central, web.dev, Chrome DevRel) and 3-vote adversarially verified.",
+      "license": "MIT",
+      "provides": ["skill"]
+    },
+    {
       "name": "context-skill-builder",
       "source": { "source": "github", "repo": "blixxurd/context-skill-builder" },
       "description": "Run deep research on a topic and turn its verified findings into a cited, LLM-navigable context-skill: a pre-joined manifest, anchored guide, provenance chain, and a validator. Ships the build pipeline, a born-green repo skeleton, and a deep-research report → raw_outputs mapper.",
