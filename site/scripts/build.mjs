@@ -91,7 +91,6 @@ function normalize(catalog) {
   const plugins = (catalog.plugins || []).map((p) => {
     const repo = githubRepo(p.source);
     const sourceUrl = repo ? `https://github.com/${repo}` : (p.homepage || "");
-    const author = p.author || repo.split("/")[0] || ownerName;
     const isOfficial =
       !!ownerHandle && repo.toLowerCase().startsWith(ownerHandle + "/");
     // Tags: explicit `tags`/`keywords` if the author provides them, else none.
@@ -109,7 +108,6 @@ function normalize(catalog) {
       license: p.license || "",
       repo,
       sourceUrl,
-      author,
       isOfficial,
       // Optional per-plugin usage steps (array of strings) or a paragraph
       // (string). Falls back to a generic walkthrough in the detail page.
@@ -292,9 +290,6 @@ function pluginCard(p) {
       ${pluginIcon(p.name)}
       <div class="card-heading">
         <h3 class="card-name">${esc(p.name)}</h3>
-        <p class="card-author">${esc(p.author)}${
-    p.isOfficial ? ` <span class="badge badge-official" title="Published by the marketplace owner">Official</span>` : ""
-  }</p>
       </div>
     </div>
     <p class="card-desc">${esc(p.summary || p.description)}</p>
@@ -370,9 +365,6 @@ function detailPage(model, p) {
       ${pluginIcon(p.name)}
       <div class="detail-heading">
         <h1 class="detail-name">${esc(p.name)}</h1>
-        <p class="detail-author">by ${esc(p.author)}${
-    p.isOfficial ? ` <span class="badge badge-official">Official</span>` : ""
-  }</p>
         ${typeBadges(p.provides)}
         ${tagPills(p.tags)}
       </div>
@@ -399,7 +391,6 @@ function detailPage(model, p) {
 
       <aside class="detail-side">
         <dl class="meta">
-          ${metaRow("Publisher", esc(p.author))}
           ${p.provides.length ? metaRow("Provides", p.provides.map((t) => esc(typeLabel(t))).join(", ")) : ""}
           ${p.license ? metaRow("License", esc(p.license)) : ""}
           ${p.category ? metaRow("Category", esc(p.category)) : ""}

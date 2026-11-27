@@ -19,8 +19,9 @@ dist/
 ```
 
 Nothing about a plugin is hand-written into HTML. Add a plugin to
-`marketplace.json`, rebuild, and it appears on the site — name, author, source
-link, and the copy-paste `/plugin install <name>@fidget` command are all derived.
+`marketplace.json`, rebuild, and it appears on the site — name, source link, and
+the copy-paste `/plugin install <name>@fidget` command are all derived. The site
+names no author or publisher for a plugin.
 
 ## Commands
 
@@ -43,10 +44,9 @@ The catalog is intentionally minimal; the build derives the rest:
 | Install command | `/plugin install <name>@<marketplace.name>` |
 | "Add marketplace" command | the published catalog URL (`<SITE_URL>/marketplace.json`) |
 | Source link | the GitHub repo → `https://github.com/<repo>`, taken from `source.repo` (a `github` source) or a GitHub `source.url` (a `git-subdir` or `url` source) |
-| Author | `author`, else the GitHub repo owner |
-| **Official** badge | the GitHub repo owned by the marketplace owner's GitHub handle |
+| **Official** status | the GitHub repo owned by the marketplace owner's GitHub handle |
 
-Optional per-plugin fields the build will use if present: `author`, `category`,
+Optional per-plugin fields the build will use if present: `category`,
 `tags` (or `keywords`), `summary`, `homepage`. `category` values automatically
 become filter chips on the landing page.
 
