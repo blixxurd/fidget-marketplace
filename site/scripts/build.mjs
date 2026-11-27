@@ -89,7 +89,7 @@ function normalize(catalog) {
   const marketplaceUrl = `${SITE_URL}${BASE}/marketplace.json`;
 
   const plugins = (catalog.plugins || []).map((p) => {
-    const repo = p.source?.repo || "";
+    const repo = githubRepo(p.source);
     const sourceUrl = repo ? `https://github.com/${repo}` : (p.homepage || "");
     const author = p.author || repo.split("/")[0] || ownerName;
     const isOfficial =
@@ -130,6 +130,23 @@ function normalize(catalog) {
     plugins,
     categories,
   };
+}
+
+/**
+ * The `owner/repo` a plugin is fetched from on GitHub, or "" when its source
+ * isn't on GitHub. A `github` source names it in `repo`; a `git-subdir` (a
+ * plugin in a subfolder of a repo) or `url` source gives a git URL in `url`,
+ * and `git-subdir` also takes the bare `owner/repo` shorthand.
+ */
+function githubRepo(source) {
+  if (!source || typeof source !== "object") return "";
+  if (source.source === "github") return source.repo || "";
+  if (source.source !== "git-subdir" && source.source !== "url") return "";
+  const url = String(source.url || "");
+  const m = url.match(/^(?:https:\/\/github\.com\/|git@github\.com:)([^/\s]+\/[^/\s]+?)(?:\.git)?\/?$/);
+  if (m) return m[1];
+  if (source.source === "git-subdir" && /^[\w.-]+\/[\w.-]+$/.test(url)) return url;
+  return "";
 }
 
 function slugify(value) {

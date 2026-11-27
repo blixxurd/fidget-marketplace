@@ -23,6 +23,13 @@
       "description": "Run deep research on a topic and turn its verified findings into a cited, LLM-navigable context-skill: a pre-joined manifest, anchored guide, provenance chain, and a validator. Ships the build pipeline, a born-green repo skeleton, and a deep-research report → raw_outputs mapper.",
       "license": "MIT",
       "provides": ["skill", "command", "hook"]
+    },
+    {
+      "name": "dev",
+      "source": { "source": "git-subdir", "url": "blixxurd/dev-suite", "path": "plugin" },
+      "description": "Plans, builds and ships new software projects the way a good developer builds them: a gameplan and one approval, then a walking skeleton, proven commits, an independent review and a written report.",
+      "license": "MIT",
+      "provides": ["skill", "agent"]
     }
   ]
 }
