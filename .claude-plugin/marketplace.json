@@ -8,6 +8,7 @@
       "source": { "source": "github", "repo": "blixxurd/context-agent-harnesses" },
       "description": "Cited reference for building agent harnesses: the agentic loop, tool design, context/memory, permissions/sandboxing, subagents, resilience, observability, and evals.",
       "license": "MIT",
+      "keywords": ["agents", "agent-sdk", "harness", "tools", "context-engineering", "evals"],
       "provides": ["skill"]
     },
     {
@@ -15,6 +16,7 @@
       "source": { "source": "github", "repo": "blixxurd/technical-seo-best-practices" },
       "description": "Cited reference for technical SEO: crawling and indexing (robots.txt, noindex, canonicalization, crawl budget), JavaScript rendering and Core Web Vitals, site architecture and internal linking, structured data, migrations and hreflang, on-page and content, and diagnosing indexing problems in Search Console. Every claim traced to a primary source (Google Search Central, web.dev, Chrome DevRel) and 3-vote adversarially verified.",
       "license": "MIT",
+      "keywords": ["technical-seo", "seo", "google-search", "core-web-vitals", "structured-data", "reference", "context-engineering"],
       "provides": ["skill"]
     },
     {
@@ -22,14 +24,24 @@
       "source": { "source": "github", "repo": "blixxurd/context-skill-builder" },
       "description": "Run deep research on a topic and turn its verified findings into a cited, LLM-navigable context-skill: a pre-joined manifest, anchored guide, provenance chain, and a validator. Ships the build pipeline, a born-green repo skeleton, and a deep-research report → raw_outputs mapper.",
       "license": "MIT",
+      "keywords": ["context-engineering", "skills", "deep-research", "scaffolding", "provenance", "llm-navigable"],
       "provides": ["skill", "command", "hook"]
     },
     {
-      "name": "dev",
+      "name": "autonomous-developer",
       "source": { "source": "git-subdir", "url": "blixxurd/dev-suite", "path": "plugin" },
       "description": "Plans, builds and ships new software projects the way a good developer builds them: a gameplan and one approval, then a walking skeleton, proven commits, an independent review and a written report.",
       "license": "MIT",
-      "provides": ["skill", "agent"]
+      "keywords": ["planning", "scaffolding", "tdd", "code-review", "autonomous", "commit-gate"],
+      "provides": ["skill", "agent"],
+      "howToUse": [
+        "Install it with the commands above, inside Claude Code.",
+        "In an empty folder, save a brief as brief.md: what to build, who it's for, and anything already decided.",
+        "Run /dev:plan brief.md (the plugin's commands keep the short dev: prefix). It writes GAMEPLAN.md, then stops once for your approval.",
+        "Approve it and it works on its own through to a release: a walking skeleton with a commit gate, one proven commit per step, an independent review, REPORT.md and a local ship-1 tag. It never pushes, publishes or deploys.",
+        "After that, ask Claude Code for changes in plain words, and run /dev:ship for the next release."
+      ]
     }
-  ]
+  ],
+  "renames": { "dev": "autonomous-developer" }
 }

@@ -38,4 +38,8 @@ shows up on the site. See [`site/README.md`](site/README.md) for details.
      "description": "<one-line storefront>"
    }
    ```
-   The `name` must match the `name` in that repo's `plugin.json`.
+   Keep the `name` the same as the `name` in that repo's `plugin.json` where you can. People
+   install by the catalog `name`, but the plugin's commands are prefixed with its `plugin.json`
+   name: `autonomous-developer` installs a plugin named `dev`, so its commands read `/dev:plan`.
+   To rename an entry later, add the old name to the top-level `renames` map so existing
+   installs follow it.
