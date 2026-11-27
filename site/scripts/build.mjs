@@ -315,9 +315,9 @@ function landingPage(model) {
   const body = `
 <section class="hero">
   <div class="wrap">
-    <p class="hero-kicker">fidget.io is proud to present</p>
-    <h1 class="hero-title">A Luxury Skills Market</h1>
-    <p class="hero-lede">A small, hand-picked collection of the finest top shelf skills for your AI agent.</p>
+    <p class="hero-kicker">Plugins for Claude Code</p>
+    <h1 class="hero-title">Everything your agent needs to do expert work.</h1>
+    <p class="hero-lede">References that give your agent a specialist's knowledge, tools that put it to work, and a builder for the fields we don't cover yet. Every reference is cited and fact-checked. Free and open source.</p>
     <div class="hero-cta">
       ${commandBox(model.addCommand, { label: "Add the marketplace", size: "lg" })}
     </div>
@@ -338,9 +338,9 @@ function landingPage(model) {
 </section>`;
 
   return page({
-    title: "fidget — the Luxury Skills Market for Claude Code",
+    title: "fidget — expert plugins for Claude Code",
     description:
-      "A small, curated market of the finest skills for Claude Code — each one vetted, engineered, and installed in a single command.",
+      "Expert knowledge for Claude Code and the tools to use it, each installed in one command. Free and open source.",
     canonical: SITE_URL + "/",
     body,
     pluginData: { count },
