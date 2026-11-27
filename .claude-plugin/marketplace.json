@@ -20,6 +20,22 @@
       "provides": ["skill"]
     },
     {
+      "name": "web-accessibility",
+      "source": { "source": "github", "repo": "blixxurd/web-accessibility-best-practices" },
+      "description": "Cited reference for building web pages and apps that meet WCAG 2.2 AA and work with assistive technology: conformance and the law (ADA Title II, Section 508, the European Accessibility Act), semantic HTML and landmarks, ARIA and live regions, keyboard and focus, forms and authentication, contrast and motion, images and media, and testing and audits. Every claim traced to a primary source (W3C WCAG and WAI, the WHATWG HTML Standard, regulators' own texts) and 3-vote adversarially verified.",
+      "license": "MIT",
+      "keywords": ["web-accessibility", "wcag", "a11y", "aria", "assistive-technology", "reference", "context-engineering"],
+      "provides": ["skill"]
+    },
+    {
+      "name": "ai-search",
+      "source": { "source": "github", "repo": "blixxurd/ai-search-best-practices" },
+      "description": "Cited reference for how AI crawlers, AI search features and AI assistants find, use and cite websites, and how a site controls that: AI crawler user agents and robots.txt tokens, snippet controls, Google AI Overviews and AI Mode, how ChatGPT, Claude, Perplexity and Copilot cite sources, llms.txt and AI-preference standards, what the GEO research measured, and measuring AI referrals and crawler traffic. Every claim traced to a primary source (vendors' own crawler docs, Google Search Central, the IETF and EU texts) and 3-vote adversarially verified.",
+      "license": "MIT",
+      "keywords": ["ai-search", "ai-crawlers", "robots-txt", "ai-overviews", "llms-txt", "geo", "reference"],
+      "provides": ["skill"]
+    },
+    {
       "name": "context-skill-builder",
       "source": { "source": "github", "repo": "blixxurd/context-skill-builder" },
       "description": "Research a topic, fact-check every claim with three independent skeptics, and turn the survivors into a cited, LLM-navigable context-skill: a pre-joined manifest, anchored guide, provenance chain with every vote kept, and a validator. Ships the research and verification briefs, the build pipeline and a born-green repo skeleton.",
