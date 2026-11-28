@@ -31,6 +31,10 @@ const SITE_DOMAIN = "fidget.io";
 // Set true to publish the About page (nav link, generated page, sitemap entry).
 // Hidden for now; the aboutPage() source stays intact so this is a one-line flip.
 const SHOW_ABOUT = false;
+// The Services page is always built and live at /services/. Set true to link
+// it from the header nav and list it in the sitemap; false keeps it reachable
+// only by its URL (e.g. from outreach emails).
+const LINK_SERVICES = false;
 // Inbox the Services page's buttons open. The mailbox has to exist before a
 // deploy, or every enquiry bounces.
 const SERVICES_EMAIL = "hello@fidget.io";
@@ -208,7 +212,7 @@ function header() {
     </a>
     <nav class="header-nav">
       <a href="${href("/#plugins")}">Browse</a>
-      <a href="${href("/services/")}">Services</a>
+      ${LINK_SERVICES ? `<a href="${href("/services/")}">Services</a>` : ""}
       ${SHOW_ABOUT ? `<a href="${href("/about/")}">About</a>` : ""}
       <a href="https://github.com/blixxurd/fidget-marketplace" rel="noopener">GitHub</a>
     </nav>
@@ -866,7 +870,7 @@ async function build() {
 function sitemap(model) {
   const urls = [
     `${SITE_URL}/`,
-    `${SITE_URL}/services/`,
+    ...(LINK_SERVICES ? [`${SITE_URL}/services/`] : []),
     ...(SHOW_ABOUT ? [`${SITE_URL}/about/`] : []),
     ...model.plugins.map((p) => `${SITE_URL}/plugins/${p.slug}/`),
   ];

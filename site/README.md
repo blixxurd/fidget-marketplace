@@ -12,7 +12,7 @@ The single source of truth is [`../.claude-plugin/marketplace.json`](../.claude-
 ```
 dist/
   index.html                     # landing + searchable plugin grid
-  services/index.html            # services page (plain-language; email CTA; portfolio = Expertise plugins)
+  services/index.html            # services page (unlinked until LINK_SERVICES; email CTA)
   plugins/<slug>/index.html      # one detail page per plugin
   marketplace.json               # the catalog, republished as-is
   styles.css, app.js, favicon.svg
