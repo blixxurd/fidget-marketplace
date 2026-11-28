@@ -31,6 +31,9 @@ const SITE_DOMAIN = "fidget.io";
 // Set true to publish the About page (nav link, generated page, sitemap entry).
 // Hidden for now; the aboutPage() source stays intact so this is a one-line flip.
 const SHOW_ABOUT = false;
+// Inbox the Services page's buttons open. The mailbox has to exist before a
+// deploy, or every enquiry bounces.
+const SERVICES_EMAIL = "hello@fidget.io";
 
 /** Prefix a root-relative path with the base path (if any). */
 function href(path) {
@@ -205,6 +208,7 @@ function header() {
     </a>
     <nav class="header-nav">
       <a href="${href("/#plugins")}">Browse</a>
+      <a href="${href("/services/")}">Services</a>
       ${SHOW_ABOUT ? `<a href="${href("/about/")}">About</a>` : ""}
       <a href="https://github.com/blixxurd/fidget-marketplace" rel="noopener">GitHub</a>
     </nav>
@@ -626,6 +630,161 @@ function aboutPage(model) {
   });
 }
 
+/** The Services page's email button, with the subject line filled in. */
+function emailButton() {
+  const mailto = `mailto:${SERVICES_EMAIL}?subject=${encodeURIComponent("A skill for our team")}`;
+  return `<a class="btn btn-primary" href="${esc(mailto)}">Email ${esc(SERVICES_EMAIL)}</a>`;
+}
+
+function servicesPage(model) {
+  // The portfolio is the catalog's own references, so it grows with the
+  // catalog instead of being hand-listed here.
+  const work = model.plugins.filter((p) => p.category === "Expertise");
+  const workBlock = work.length
+    ? `<section class="prose">
+      <h2>Our work</h2>
+      <p>
+        Every reference in the catalog went through the same process. They're
+        free to install and their sources are public, so you can read the work
+        before you hire us.
+      </p>
+    </section>
+    <div class="grid grid-related svc-work">
+      ${work.map(pluginCard).join("\n")}
+    </div>`
+    : "";
+
+  const body = `
+<article class="about services">
+  <section class="about-hero">
+    <div class="wrap">
+      <p class="hero-eyebrow">Services</p>
+      <h1 class="about-title">Skills built for your work.</h1>
+      <p class="about-lead">
+        We turn your docs, conventions and workflows into Claude Code skills,
+        fact-checked the same way as everything in this catalog, and keep them
+        current as things change.
+      </p>
+      <div class="svc-cta">
+        ${emailButton()}
+        <span class="svc-note">Fixed price, quoted after a short conversation.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap about-body">
+    <section class="prose">
+      <h2>What we build</h2>
+      <div class="offers">
+        <div class="offer">
+          <h3>Purpose-built skills</h3>
+          <p>
+            A skill for your business or workflow. It teaches Claude Code what
+            your team knows: your product's API, house conventions, internal
+            tools, runbooks, review checklists and policies.
+          </p>
+          <ul class="offer-points">
+            <li>Built from the sources you trust</li>
+            <li>Public or private, delivered to your GitHub org</li>
+            <li>Installs in one command</li>
+          </ul>
+        </div>
+        <div class="offer">
+          <h3>Upkeep</h3>
+          <p>
+            Skills go stale the way docs do. Each month we check your sources
+            for changes, re-verify what moved and ship an update, so the skill
+            stays correct as your product changes.
+          </p>
+          <ul class="offer-points">
+            <li>A flat monthly fee</li>
+            <li>Every change re-verified and cited</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>How it works</h2>
+      <ol class="usage-steps">
+        <li><strong>Scope.</strong> A short conversation about what Claude Code
+          should get right for you, and which sources are authoritative. You get
+          a fixed quote.</li>
+        <li><strong>Baseline.</strong> We run Claude Code on a handful of real
+          tasks from your work, without the skill, and note what it gets
+          wrong.</li>
+        <li><strong>Research and verify.</strong> Every claim in the skill comes
+          from your sources, with a quote. Three independent skeptic agents try
+          to refute each one; only the claims that survive make it in, and every
+          vote is kept.</li>
+        <li><strong>Deliver.</strong> You get a plugin repo with the cited guide,
+          its sources and a validator, plus the same tasks run again with the
+          skill, so you can see the difference.</li>
+        <li><strong>Keep it current.</strong> Optional upkeep starts when the
+          build ships.</li>
+      </ol>
+    </section>
+
+    ${workBlock}
+
+    <section class="prose">
+      <h2>Questions</h2>
+      <div class="method">
+        <div class="method-item">
+          <h3>Can't we run context-skill-builder ourselves?</h3>
+          <p>
+            Yes. <a href="${href("/plugins/context-skill-builder/")}">It's free and open source</a>,
+            and it's the pipeline we use. Hire us when you'd rather not spend the
+            time and tokens, when the skill has to be built from private
+            material, or when you want someone keeping it current.
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>Will our skill be public?</h3>
+          <p>
+            Only if you want it to be. Private skills stay in your GitHub org, and
+            we list work in the catalog only with your permission.
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>What do you need from us?</h3>
+          <p>
+            The sources you consider authoritative (docs, repos, policies), a few
+            real tasks Claude Code should handle, and someone who can answer
+            questions along the way.
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>What does it cost?</h3>
+          <p>
+            Each build is a fixed price, quoted after the first conversation.
+            Upkeep is a flat monthly fee.
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>Who are you?</h3>
+          <p>${esc(model.ownerName || "Fidget Softworks, LLC")}, the studio that builds and runs the fidget catalog.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-cta">
+      <h2 class="section-title">Tell us what Claude Code should get right.</h2>
+      ${emailButton()}
+      <a class="about-browse" href="${href("/#plugins")}">Or browse the catalog →</a>
+    </section>
+  </div>
+</article>`;
+
+  return page({
+    title: "Services — fidget",
+    description:
+      "We build Claude Code skills from your docs, conventions and workflows, fact-checked and kept current. Fixed price, quoted after a short conversation.",
+    canonical: SITE_URL + "/services/",
+    body,
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Build
 // ---------------------------------------------------------------------------
@@ -660,6 +819,10 @@ async function build() {
     await writeFile(join(DIST_DIR, "about", "index.html"), aboutPage(model));
   }
 
+  // Services page.
+  await mkdir(join(DIST_DIR, "services"), { recursive: true });
+  await writeFile(join(DIST_DIR, "services", "index.html"), servicesPage(model));
+
   // Per-plugin pages at /plugins/<slug>/index.html (clean URLs).
   for (const p of model.plugins) {
     const dir = join(DIST_DIR, "plugins", p.slug);
@@ -685,6 +848,7 @@ async function build() {
 function sitemap(model) {
   const urls = [
     `${SITE_URL}/`,
+    `${SITE_URL}/services/`,
     ...(SHOW_ABOUT ? [`${SITE_URL}/about/`] : []),
     ...model.plugins.map((p) => `${SITE_URL}/plugins/${p.slug}/`),
   ];
