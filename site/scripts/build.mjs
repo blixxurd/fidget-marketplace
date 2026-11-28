@@ -661,7 +661,7 @@ function servicesPage(model) {
       <p class="hero-eyebrow">Services</p>
       <h1 class="about-title">Skills built for your work.</h1>
       <p class="about-lead">
-        We turn your docs, conventions and workflows into Claude Code skills,
+        We turn your docs, conventions and workflows into skills for Claude,
         fact-checked the same way as everything in this catalog, and keep them
         current as things change.
       </p>
@@ -679,14 +679,14 @@ function servicesPage(model) {
         <div class="offer">
           <h3>Purpose-built skills</h3>
           <p>
-            A skill for your business or workflow. It teaches Claude Code what
-            your team knows: your product's API, house conventions, internal
-            tools, runbooks, review checklists and policies.
+            A skill for your business or workflow. It teaches Claude what your
+            team knows: your product's API, house conventions, internal tools,
+            runbooks, review checklists and policies.
           </p>
           <ul class="offer-points">
             <li>Built from the sources you trust</li>
             <li>Public or private, delivered to your GitHub org</li>
-            <li>Installs in one command</li>
+            <li>Works in Claude Code, claude.ai and the Claude API</li>
           </ul>
         </div>
         <div class="offer">
@@ -707,19 +707,16 @@ function servicesPage(model) {
     <section class="prose">
       <h2>How it works</h2>
       <ol class="usage-steps">
-        <li><strong>Scope.</strong> A short conversation about what Claude Code
+        <li><strong>Scope.</strong> A short conversation about what Claude
           should get right for you, and which sources are authoritative. You get
           a fixed quote.</li>
-        <li><strong>Baseline.</strong> We run Claude Code on a handful of real
-          tasks from your work, without the skill, and note what it gets
-          wrong.</li>
         <li><strong>Research and verify.</strong> Every claim in the skill comes
           from your sources, with a quote. Three independent skeptic agents try
           to refute each one; only the claims that survive make it in, and every
           vote is kept.</li>
-        <li><strong>Deliver.</strong> You get a plugin repo with the cited guide,
-          its sources and a validator, plus the same tasks run again with the
-          skill, so you can see the difference.</li>
+        <li><strong>Deliver.</strong> You get the skill with its cited guide,
+          sources and a validator, packaged for Claude Code, claude.ai or the
+          Claude API, wherever your team uses Claude.</li>
         <li><strong>Keep it current.</strong> Optional upkeep starts when the
           build ships.</li>
       </ol>
@@ -731,12 +728,11 @@ function servicesPage(model) {
       <h2>Questions</h2>
       <div class="method">
         <div class="method-item">
-          <h3>Can't we run context-skill-builder ourselves?</h3>
+          <h3>Is this only for Claude Code?</h3>
           <p>
-            Yes. <a href="${href("/plugins/context-skill-builder/")}">It's free and open source</a>,
-            and it's the pipeline we use. Hire us when you'd rather not spend the
-            time and tokens, when the skill has to be built from private
-            material, or when you want someone keeping it current.
+            No. Claude Code, claude.ai and the Claude API all load skills. Each
+            one is added separately, so we package the skill for the ones your
+            team uses.
           </p>
         </div>
         <div class="method-item">
@@ -750,8 +746,8 @@ function servicesPage(model) {
           <h3>What do you need from us?</h3>
           <p>
             The sources you consider authoritative (docs, repos, policies), a few
-            real tasks Claude Code should handle, and someone who can answer
-            questions along the way.
+            examples of the work the skill should help with, and someone who can
+            answer questions along the way.
           </p>
         </div>
         <div class="method-item">
@@ -769,7 +765,7 @@ function servicesPage(model) {
     </section>
 
     <section class="about-cta">
-      <h2 class="section-title">Tell us what Claude Code should get right.</h2>
+      <h2 class="section-title">Tell us what Claude should get right.</h2>
       ${emailButton()}
       <a class="about-browse" href="${href("/#plugins")}">Or browse the catalog →</a>
     </section>
@@ -779,7 +775,7 @@ function servicesPage(model) {
   return page({
     title: "Services — fidget",
     description:
-      "We build Claude Code skills from your docs, conventions and workflows, fact-checked and kept current. Fixed price, quoted after a short conversation.",
+      "We build skills for Claude from your docs, conventions and workflows, fact-checked and kept current. Fixed price, quoted after a short conversation.",
     canonical: SITE_URL + "/services/",
     body,
   });
