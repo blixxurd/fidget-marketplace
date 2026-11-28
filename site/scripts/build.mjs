@@ -773,7 +773,15 @@ function servicesPage(model) {
         </div>
         <div class="method-item">
           <h3>Who are you?</h3>
-          <p>${esc(model.ownerName || "Fidget Softworks, LLC")}, the studio behind fidget.</p>
+          <p>
+            We're ${esc(model.ownerName || "Fidget Softworks, LLC")}, a collective
+            of engineers and operations people. Some of us build software. Others
+            keep businesses running: the paperwork, the processes and the hundred
+            small jobs nobody sees. We share one belief: AI is the biggest change
+            to how work gets done in our lifetimes, and most businesses haven't
+            felt it yet. The name is the habit. We can't leave a process alone
+            until it runs better.
+          </p>
         </div>
       </div>
     </section>
