@@ -315,7 +315,6 @@ function landingPage(model) {
   const body = `
 <section class="hero">
   <div class="wrap">
-    <p class="hero-kicker">Plugins for Claude Code</p>
     <h1 class="hero-title">Make your agent an expert.</h1>
     <p class="hero-lede">Expert knowledge and the tools to use it. Free and open source.</p>
     <div class="hero-cta">
