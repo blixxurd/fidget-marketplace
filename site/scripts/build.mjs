@@ -632,25 +632,40 @@ function aboutPage(model) {
 
 /** The Services page's email button, with the subject line filled in. */
 function emailButton() {
-  const mailto = `mailto:${SERVICES_EMAIL}?subject=${encodeURIComponent("A skill for our team")}`;
+  const mailto = `mailto:${SERVICES_EMAIL}?subject=${encodeURIComponent("A project with fidget")}`;
   return `<a class="btn btn-primary" href="${esc(mailto)}">Email ${esc(SERVICES_EMAIL)}</a>`;
 }
 
+/** A plain portfolio card: no install command or tags, for non-developers. */
+function workCard(p) {
+  return `<article class="card">
+  <a class="card-link" href="${esc(href(`/plugins/${p.slug}/`))}">
+    <div class="card-head">
+      ${pluginIcon(p.name)}
+      <div class="card-heading">
+        <h3 class="card-name">${esc(p.name)}</h3>
+      </div>
+    </div>
+    <p class="card-desc">${esc(p.summary || p.description)}</p>
+  </a>
+</article>`;
+}
+
 function servicesPage(model) {
-  // The portfolio is the catalog's own references, so it grows with the
-  // catalog instead of being hand-listed here.
+  // The portfolio is the catalog's guides (the Expertise plugins), so it grows
+  // with marketplace.json. The Tools plugins are left out: their descriptions
+  // are written for developers, and this page is for everyday Claude users.
   const work = model.plugins.filter((p) => p.category === "Expertise");
   const workBlock = work.length
     ? `<section class="prose">
       <h2>Our work</h2>
       <p>
-        Every reference in the catalog went through the same process. They're
-        free to install and their sources are public, so you can read the work
-        before you hire us.
+        Everything on this site is ours. These guides went through the same
+        research and checking we'd do for you, and they're free to use.
       </p>
     </section>
     <div class="grid grid-related svc-work">
-      ${work.map(pluginCard).join("\n")}
+      ${work.map(workCard).join("\n")}
     </div>`
     : "";
 
@@ -659,11 +674,11 @@ function servicesPage(model) {
   <section class="about-hero">
     <div class="wrap">
       <p class="hero-eyebrow">Services</p>
-      <h1 class="about-title">Skills built for your work.</h1>
+      <h1 class="about-title">Skills and agents built for your work.</h1>
       <p class="about-lead">
-        We turn your docs, conventions and workflows into skills for Claude,
-        fact-checked the same way as everything in this catalog, and keep them
-        current as things change.
+        We teach Claude how your business works, and build agents that take
+        work off your plate. Everything is researched and checked the same way
+        as everything on this site.
       </p>
       <div class="svc-cta">
         ${emailButton()}
@@ -679,28 +694,27 @@ function servicesPage(model) {
         <div class="offer">
           <h3>Skills for your team</h3>
           <p>
-            For your team's day-to-day work with Claude. It teaches Claude what
-            your team knows: your product's API, house conventions, internal
-            tools, runbooks, review checklists and policies.
+            Teach Claude what your team knows, so it gets things right the first
+            time: how you do things, your products, your policies and your
+            style.
           </p>
           <ul class="offer-points">
-            <li>Built from the sources you trust</li>
-            <li>Delivered privately to your GitHub org</li>
-            <li>Works in Claude Code, claude.ai and the Claude API</li>
+            <li>Built from your own documents</li>
+            <li>Private to your team</li>
+            <li>Works in the Claude app and Claude Code</li>
           </ul>
         </div>
         <div class="offer">
-          <h3>Skills for your agents</h3>
+          <h3>Agents for your business</h3>
           <p>
-            For the agents you build on Claude, like a support agent or an
-            operations agent. It gives the agent the expertise to act for your
-            business: your products, policies, procedures and the rules of your
-            industry.
+            Agents that take whole tasks off your plate, like answering customer
+            questions, handling routine paperwork, or researching and writing
+            reports.
           </p>
           <ul class="offer-points">
-            <li>Grounded in your own policies and procedures</li>
-            <li>Every claim cited, so answers trace back to a source</li>
-            <li>Works with agents built on the Claude API, including Managed Agents</li>
+            <li>Built on Claude</li>
+            <li>Know your business, products and policies</li>
+            <li>Only do what you allow them to</li>
           </ul>
         </div>
       </div>
@@ -709,18 +723,17 @@ function servicesPage(model) {
     <section class="prose">
       <h2>How it works</h2>
       <ol class="usage-steps">
-        <li><strong>Scope.</strong> A short conversation about what Claude
-          should get right for you, and which sources are authoritative. You get
-          a fixed quote.</li>
-        <li><strong>Research and verify.</strong> Every claim in the skill comes
-          from your sources, with a quote. Three independent skeptic agents try
-          to refute each one; only the claims that survive make it in, and every
-          vote is kept.</li>
-        <li><strong>Deliver.</strong> You get the skill with its cited guide,
-          sources and a validator, packaged for Claude Code, claude.ai or the
-          Claude API, wherever your team uses Claude.</li>
-        <li><strong>Keep it current.</strong> Optionally, we check your sources
-          each month, re-verify what changed and ship an update.</li>
+        <li><strong>Talk.</strong> Tell us what you want Claude to do and where
+          your know-how lives. You get a fixed price.</li>
+        <li><strong>Research and check.</strong> We take every fact from your
+          own material, then three separate AI reviewers try to prove each one
+          wrong. Only what holds up goes in.</li>
+        <li><strong>Build.</strong> We write the skill, or build the agent
+          around it.</li>
+        <li><strong>Hand over.</strong> We set it up with you, ready to use
+          wherever you use Claude.</li>
+        <li><strong>Keep it current.</strong> If you like, we check your material
+          each month and update anything that changed.</li>
       </ol>
     </section>
 
@@ -730,39 +743,45 @@ function servicesPage(model) {
       <h2>Questions</h2>
       <div class="method">
         <div class="method-item">
-          <h3>Is this only for Claude Code?</h3>
+          <h3>Do I need to be technical?</h3>
           <p>
-            No. Claude Code, claude.ai and the Claude API all load skills. Each
-            one is added separately, so we package the skill for the ones your
-            team uses.
+            No. Tell us what you want Claude to do and we handle the rest,
+            including setting it up with you.
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>Where does it work?</h3>
+          <p>
+            In the Claude app and in Claude Code. Each is set up separately, so
+            we set up the ones you use. You'll need a paid Claude plan.
           </p>
         </div>
         <div class="method-item">
           <h3>What do you need from us?</h3>
           <p>
-            The sources you consider authoritative (docs, repos, policies), a few
-            examples of the work the skill should help with, and someone who can
-            answer questions along the way.
+            The documents, guides or policies Claude should learn from, a few
+            examples of the work you want done, and someone to answer questions
+            along the way.
           </p>
         </div>
         <div class="method-item">
           <h3>What does it cost?</h3>
           <p>
-            Each build is a fixed price, quoted after the first conversation.
-            Upkeep is a flat monthly fee.
+            Each project is a fixed price, agreed after our first conversation.
+            Keeping it up to date is an optional flat monthly fee.
           </p>
         </div>
         <div class="method-item">
           <h3>Who are you?</h3>
-          <p>${esc(model.ownerName || "Fidget Softworks, LLC")}, the studio that builds and runs the fidget catalog.</p>
+          <p>${esc(model.ownerName || "Fidget Softworks, LLC")}, the studio behind fidget.</p>
         </div>
       </div>
     </section>
 
     <section class="about-cta">
-      <h2 class="section-title">Tell us what Claude should get right.</h2>
+      <h2 class="section-title">Tell us what you'd like Claude to do.</h2>
       ${emailButton()}
-      <a class="about-browse" href="${href("/#plugins")}">Or browse the catalog →</a>
+      <a class="about-browse" href="${href("/#plugins")}">Or browse what we've made →</a>
     </section>
   </div>
 </article>`;
@@ -770,7 +789,7 @@ function servicesPage(model) {
   return page({
     title: "Services — fidget",
     description:
-      "We build skills for Claude from your docs, conventions and workflows, fact-checked and kept current. Fixed price, quoted after a short conversation.",
+      "We teach Claude how your business works, and build agents that take work off your plate. Fixed price, quoted after a short conversation.",
     canonical: SITE_URL + "/services/",
     body,
   });
