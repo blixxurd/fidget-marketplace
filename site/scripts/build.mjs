@@ -677,28 +677,30 @@ function servicesPage(model) {
       <h2>What we build</h2>
       <div class="offers">
         <div class="offer">
-          <h3>Purpose-built skills</h3>
+          <h3>Skills for your team</h3>
           <p>
-            A skill for your business or workflow. It teaches Claude what your
-            team knows: your product's API, house conventions, internal tools,
-            runbooks, review checklists and policies.
+            For your team's day-to-day work with Claude. It teaches Claude what
+            your team knows: your product's API, house conventions, internal
+            tools, runbooks, review checklists and policies.
           </p>
           <ul class="offer-points">
             <li>Built from the sources you trust</li>
-            <li>Public or private, delivered to your GitHub org</li>
+            <li>Delivered privately to your GitHub org</li>
             <li>Works in Claude Code, claude.ai and the Claude API</li>
           </ul>
         </div>
         <div class="offer">
-          <h3>Upkeep</h3>
+          <h3>Skills for your agents</h3>
           <p>
-            Skills go stale the way docs do. Each month we check your sources
-            for changes, re-verify what moved and ship an update, so the skill
-            stays correct as your product changes.
+            For the agents you build on Claude, like a support agent or an
+            operations agent. It gives the agent the expertise to act for your
+            business: your products, policies, procedures and the rules of your
+            industry.
           </p>
           <ul class="offer-points">
-            <li>A flat monthly fee</li>
-            <li>Every change re-verified and cited</li>
+            <li>Grounded in your own policies and procedures</li>
+            <li>Every claim cited, so answers trace back to a source</li>
+            <li>Works with agents built on the Claude API, including Managed Agents</li>
           </ul>
         </div>
       </div>
@@ -717,8 +719,8 @@ function servicesPage(model) {
         <li><strong>Deliver.</strong> You get the skill with its cited guide,
           sources and a validator, packaged for Claude Code, claude.ai or the
           Claude API, wherever your team uses Claude.</li>
-        <li><strong>Keep it current.</strong> Optional upkeep starts when the
-          build ships.</li>
+        <li><strong>Keep it current.</strong> Optionally, we check your sources
+          each month, re-verify what changed and ship an update.</li>
       </ol>
     </section>
 
@@ -733,13 +735,6 @@ function servicesPage(model) {
             No. Claude Code, claude.ai and the Claude API all load skills. Each
             one is added separately, so we package the skill for the ones your
             team uses.
-          </p>
-        </div>
-        <div class="method-item">
-          <h3>Will our skill be public?</h3>
-          <p>
-            Only if you want it to be. Private skills stay in your GitHub org, and
-            we list work in the catalog only with your permission.
           </p>
         </div>
         <div class="method-item">
