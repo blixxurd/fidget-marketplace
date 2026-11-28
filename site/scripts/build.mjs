@@ -316,8 +316,8 @@ function landingPage(model) {
 <section class="hero">
   <div class="wrap">
     <p class="hero-kicker">Plugins for Claude Code</p>
-    <h1 class="hero-title">Everything your agent needs to do expert work.</h1>
-    <p class="hero-lede">References that give your agent a specialist's knowledge, tools that put it to work, and a builder for the fields we don't cover yet. Every reference is cited and fact-checked. Free and open source.</p>
+    <h1 class="hero-title">Make your agent an expert.</h1>
+    <p class="hero-lede">Expert knowledge and the tools to use it. Free and open source.</p>
     <div class="hero-cta">
       ${commandBox(model.addCommand, { label: "Add the marketplace", size: "lg" })}
     </div>

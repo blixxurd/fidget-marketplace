@@ -175,7 +175,7 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(0 6px 34px rgba(124, 108, 255, 0.28));
 }
 .hero-lede {
-  max-width: 46ch;
+  max-width: 64ch;
   margin: 0 auto 36px;
   font-size: 1.05rem;
   line-height: 1.6;
