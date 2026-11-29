@@ -49,7 +49,7 @@
       "provides": ["skill", "command", "hook"],
       "howToUse": [
         "Install it with the commands above, inside Claude Code.",
-        "Run /new-context-skill <name> [target-dir] [themes...], or just ask Claude to research a topic and package it as a context skill.",
+        "Run /context-skill-builder:new-context-skill <name> [target-dir] [themes...], or just ask Claude to research a topic and package it as a context skill.",
         "Confirm the topic and the themes. Each theme becomes one section of the guide.",
         "Per theme, a researcher subagent gathers primary sources and writes claims with verbatim quotes, then three skeptic subagents try to refute each one; a claim survives only if fewer than 2 of 3 refute it. Expect a long run and a fair amount of tokens.",
         "You get a new repo with the cited guide, samples, sources, every vote, and a routing skill, ready to publish as its own plugin. A Stop hook keeps its manifest valid while you edit."
