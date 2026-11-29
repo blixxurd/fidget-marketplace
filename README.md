@@ -2,9 +2,10 @@
 
 Expert knowledge for [Claude Code](https://code.claude.com/docs/en/plugins), and the tools to use it.
 
-This repo is the **marketplace catalog** — it doesn't contain the plugins themselves. Each
-plugin lives in its own repo (or a folder of one) and is listed here by its source. The
-catalog is just the index; installing a plugin pulls it from that repo.
+This repo is the **marketplace catalog** and the fidget.io site — it doesn't contain the
+plugins themselves. They live in [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins),
+one folder each, and each is listed here by its folder. The catalog is just the index;
+installing a plugin pulls its folder from that repo.
 
 ## Use it
 
@@ -19,17 +20,17 @@ catalog is just the index; installing a plugin pulls it from that repo.
 
 | Plugin | Source repo | What it gives you |
 |---|---|---|
-| `agent-harness` | [`blixxurd/context-agent-harnesses`](https://github.com/blixxurd/context-agent-harnesses) | Building agent harnesses: the agentic loop, tool design, context and memory, permissions and sandboxing, subagents, resilience, observability, and evals. |
-| `technical-seo` | [`blixxurd/technical-seo-best-practices`](https://github.com/blixxurd/technical-seo-best-practices) | Technical SEO: crawling and indexing, rendering and Core Web Vitals, site architecture, structured data, migrations and hreflang, and Search Console diagnostics. |
-| `web-accessibility` | [`blixxurd/web-accessibility-best-practices`](https://github.com/blixxurd/web-accessibility-best-practices) | Building to WCAG 2.2 AA: conformance and the law, semantic HTML, ARIA, keyboard and focus, forms, contrast and motion, media, and testing. |
-| `ai-search` | [`blixxurd/ai-search-best-practices`](https://github.com/blixxurd/ai-search-best-practices) | How AI crawlers, AI search features and assistants find and cite a site, and how to control that. |
+| `agent-harness` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/agent-harness) (`plugins/agent-harness/`) | Building agent harnesses: the agentic loop, tool design, context and memory, permissions and sandboxing, subagents, resilience, observability, and evals. |
+| `technical-seo` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/technical-seo) (`plugins/technical-seo/`) | Technical SEO: crawling and indexing, rendering and Core Web Vitals, site architecture, structured data, migrations and hreflang, and Search Console diagnostics. |
+| `web-accessibility` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/web-accessibility) (`plugins/web-accessibility/`) | Building to WCAG 2.2 AA: conformance and the law, semantic HTML, ARIA, keyboard and focus, forms, contrast and motion, media, and testing. |
+| `ai-search` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/ai-search) (`plugins/ai-search/`) | How AI crawlers, AI search features and assistants find and cite a site, and how to control that. |
 
 **Tools** — put the expertise to work, or make more of it.
 
 | Plugin | Source repo | What it gives you |
 |---|---|---|
-| `autonomous-developer` | [`blixxurd/dev-suite`](https://github.com/blixxurd/dev-suite) (`plugin/`) | Plans, builds and ships new projects: a gameplan and one approval, then a walking skeleton, proven commits, an independent review and a written report. |
-| `context-skill-builder` | [`blixxurd/context-skill-builder`](https://github.com/blixxurd/context-skill-builder) | Researches a field, has three skeptics fact-check every claim, and packages the survivors as a new reference plugin. |
+| `autonomous-developer` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/autonomous-developer) (`plugins/autonomous-developer/`) | Plans, builds and ships new projects: a gameplan and one approval, then a walking skeleton, proven commits, an independent review and a written report. |
+| `context-skill-builder` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/context-skill-builder) (`plugins/context-skill-builder/`) | Researches a field, has three skeptics fact-check every claim, and packages the survivors as a new reference plugin. |
 
 ## Website
 
@@ -40,20 +41,23 @@ shows up on the site. See [`site/README.md`](site/README.md) for details.
 
 ## Adding a plugin
 
-1. Create a repo with a `.claude-plugin/plugin.json` and one or more `skills/<name>/SKILL.md`.
+1. Add a folder for it to [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins),
+   `plugins/<plugin-name>/`, that meets that repo's folder contract (see its
+   [`CLAUDE.md`](https://github.com/blixxurd/fidget-plugins/blob/main/CLAUDE.md)).
 2. Push it to GitHub.
-3. Add an entry to [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json):
+3. Add an entry to [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) with a
+   `git-subdir` source pointing at that folder:
    ```json
    {
      "name": "<plugin-name>",
-     "source": { "source": "github", "repo": "<owner>/<repo>" },
+     "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/<plugin-name>" },
      "description": "<one-line storefront>",
      "category": "Expertise"
    }
    ```
    `category` is `Expertise` for a reference and `Tools` for anything that does work; each
    value becomes a filter chip on fidget.io.
-   Keep the `name` the same as the `name` in that repo's `plugin.json` where you can. People
+   Keep the `name` the same as the `name` in that folder's `plugin.json` where you can. People
    install by the catalog `name`, but the plugin's commands are prefixed with its `plugin.json`
    name: `autonomous-developer` installs a plugin named `dev`, so its commands read `/dev:plan`.
    To rename an entry later, add the old name to the top-level `renames` map so existing
