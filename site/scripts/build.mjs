@@ -97,7 +97,7 @@ function normalize(catalog) {
 
   const plugins = (catalog.plugins || []).map((p) => {
     const repo = githubRepo(p.source);
-    const sourceUrl = repo ? `https://github.com/${repo}` : (p.homepage || "");
+    const sourceUrl = githubSourceUrl(p.source) || p.homepage || "";
     const isOfficial =
       !!ownerHandle && repo.toLowerCase().startsWith(ownerHandle + "/");
     // Tags: explicit `tags`/`keywords` if the author provides them, else none.
@@ -152,6 +152,24 @@ function githubRepo(source) {
   if (m) return m[1];
   if (source.source === "git-subdir" && /^[\w.-]+\/[\w.-]+$/.test(url)) return url;
   return "";
+}
+
+/**
+ * The GitHub page that shows what a plugin installs, or "" when its source
+ * isn't on GitHub. A `git-subdir` source links to its folder at `ref` (default
+ * `main`); a `github` or `url` source links to the repo root.
+ */
+function githubSourceUrl(source) {
+  const repo = githubRepo(source);
+  if (!repo) return "";
+  const root = `https://github.com/${repo}`;
+  if (source.source !== "git-subdir") return root;
+  const path = String(source.path || "")
+    .split("/")
+    .filter((seg) => seg && seg !== ".")
+    .map(encodeURIComponent)
+    .join("/");
+  return path ? `${root}/tree/${source.ref || "main"}/${path}` : root;
 }
 
 function slugify(value) {

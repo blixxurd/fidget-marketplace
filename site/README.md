@@ -44,7 +44,7 @@ The catalog is intentionally minimal; the build derives the rest:
 |---|---|
 | Install command | `/plugin install <name>@<marketplace.name>` |
 | "Add marketplace" command | the published catalog URL (`<SITE_URL>/marketplace.json`) |
-| Source link | the GitHub repo → `https://github.com/<repo>`, taken from `source.repo` (a `github` source) or a GitHub `source.url` (a `git-subdir` or `url` source) |
+| Source link | where `source` puts the plugin on GitHub: a `git-subdir` source → its folder, `https://github.com/<owner>/<repo>/tree/<ref, default main>/<path>`, from a GitHub `source.url` and `source.path`; a `github` source → `https://github.com/<repo>`, from `source.repo`; a `url` source with a GitHub `source.url` → that repo's root. Otherwise `homepage`, if set |
 | **Official** status | the GitHub repo owned by the marketplace owner's GitHub handle |
 
 Optional per-plugin fields the build will use if present: `category`,
