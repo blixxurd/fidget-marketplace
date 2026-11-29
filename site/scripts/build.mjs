@@ -28,13 +28,6 @@ const BASE = (process.env.BASE_PATH || "").replace(/\/$/, "");
 // keeps the domain bound. Only emitted for a root deploy (BASE empty), so test
 // builds on a project subpath don't hijack an unconfigured domain.
 const SITE_DOMAIN = "fidget.io";
-// Set true to publish the About page (nav link, generated page, sitemap entry).
-// Hidden for now; the aboutPage() source stays intact so this is a one-line flip.
-const SHOW_ABOUT = false;
-// The Services page is always built and live at /services/. Set true to link
-// it from the header nav and list it in the sitemap; false keeps it reachable
-// only by its URL (e.g. from outreach emails).
-const LINK_SERVICES = false;
 // Inbox the Services page's buttons open. The mailbox has to exist before a
 // deploy, or every enquiry bounces.
 const SERVICES_EMAIL = "hello@fidget.io";
@@ -230,8 +223,7 @@ function header() {
     </a>
     <nav class="header-nav">
       <a href="${href("/#plugins")}">Browse</a>
-      ${LINK_SERVICES ? `<a href="${href("/services/")}">Services</a>` : ""}
-      ${SHOW_ABOUT ? `<a href="${href("/about/")}">About</a>` : ""}
+      <a href="${href("/services/")}">Services</a>
       <a href="https://github.com/blixxurd/fidget-marketplace" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -479,179 +471,6 @@ function usageSection(p) {
         </section>`;
 }
 
-function aboutPage(model) {
-  const body = `
-<article class="about">
-  <section class="about-hero">
-    <div class="wrap">
-      <p class="hero-eyebrow">About fidget</p>
-      <h1 class="about-title">Context is the bottleneck.</h1>
-      <p class="about-lead">
-        An agent is only as good as what it knows when it sits down to work.
-        fidget is a curated marketplace of contexts — packaged expertise you
-        install in one line, so your agent shows up already fluent in the task
-        at hand.
-      </p>
-    </div>
-  </section>
-
-  <div class="wrap about-body">
-    <section class="prose">
-      <h2>Why fidget exists</h2>
-      <p>
-        Every capable agent runs into the same wall: it doesn't know what you
-        know. The reference material, the conventions, the hard-won
-        right-way-to-do-it — that lives in someone's head, or scattered across a
-        dozen tabs, and you rebuild it from scratch every time.
-      </p>
-      <p>
-        fidget exists to end that. We take expertise that's painful to assemble
-        and turn it into context you can install — once, cleanly, in a single
-        command.
-      </p>
-    </section>
-
-    <section class="prose">
-      <h2>What a “context” is</h2>
-      <p>
-        Today, most fidget contexts are distilled reference knowledge — cited,
-        vetted, and shaped so an agent can actually use it. Like
-        <a href="${href("/plugins/agent-harness/")}">agent-harness</a>, our reference for
-        building agentic systems.
-      </p>
-      <p>
-        But “context” is the unit, not the limit. Anything that makes an agent
-        better at a task — knowledge, conventions, the right way to behave — can
-        become a fidget context.
-      </p>
-    </section>
-
-    <section class="prose">
-      <h2>What makes a fidget context good</h2>
-      <p>
-        Anyone can paste documentation into a prompt. fidget contexts are
-        <em>engineered</em> — built like software, with the same discipline:
-        sourced, verified, and structured to be cheap for an agent to read.
-      </p>
-
-      <div class="stats" aria-label="agent-harness, by the numbers">
-        <div class="stat"><span class="stat-num">25</span><span class="stat-label">primary sources</span></div>
-        <div class="stat"><span class="stat-num">154</span><span class="stat-label">claims extracted</span></div>
-        <div class="stat"><span class="stat-num">3-vote</span><span class="stat-label">adversarial check</span></div>
-        <div class="stat"><span class="stat-num">150</span><span class="stat-label">survived, all cited</span></div>
-      </div>
-
-      <div class="method">
-        <div class="method-item">
-          <h3>Built from primary sources, then stress-tested</h3>
-          <p>
-            Every claim traces back to a primary source — and has to earn its
-            place. agent-harness distills 25 primary sources into 154 falsifiable
-            claims, each run through a 3-vote adversarial check; only the 150 that
-            survived made the guide, with the votes kept on record. Every claim is
-            cited inline and linked to runnable, type-checked code.
-          </p>
-        </div>
-        <div class="method-item">
-          <h3>Engineered to spend fewer tokens</h3>
-          <p>
-            A context your agent can't navigate cheaply taxes every turn. fidget
-            contexts route the agent to the one relevant section and read only
-            that — a single manifest lookup plus a ~30-line read, citation already
-            inline — instead of loading a whole document to use a corner of it.
-            Progressive disclosure means it pulls only as deep as the question
-            demands.
-          </p>
-        </div>
-        <div class="method-item">
-          <h3>Built to stay correct</h3>
-          <p>
-            The navigation an agent relies on can't be allowed to silently rot.
-            Stable anchors, a single source of truth, and CI that fails the build
-            when a link breaks or an index drifts keep every context honest as it
-            changes.
-          </p>
-        </div>
-        <div class="method-item">
-          <h3>A method, not a one-off</h3>
-          <p>
-            This discipline is codified into a repeatable playbook we apply to
-            every context, whatever the domain. The standard travels; only the
-            subject changes — which is how a catalog stays trustworthy as it grows.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="prose">
-      <h2>Curated, not crowdsourced</h2>
-      <p>
-        fidget is an index of quality, not a dump. Every context is chosen and
-        held to that bar before it earns a place in the catalog. It's small on
-        purpose — we'd rather ship a handful you can trust than a thousand you
-        have to wade through.
-      </p>
-    </section>
-
-    <section class="prose">
-      <h2>Who it's for</h2>
-      <p>
-        fidget is for builders — whatever you build. A team standardizing how
-        their agents work. A developer grounding an agentic system in real
-        references. An SEO agency teaching an agent to write title tags that
-        rank. A game studio encoding the logic of a skill tree.
-      </p>
-      <p class="prose-aside">The task is yours; the context makes your agent fluent in it.</p>
-    </section>
-
-    <section class="prose">
-      <h2>A refined tinkerer</h2>
-      <p>
-        fidget is named for the good kind of restlessness — the curious, playful
-        urge to pick something up and keep adjusting it until it feels right.
-        That instinct is where good context comes from.
-      </p>
-      <p>
-        We just refine it: take the tinkering, the trial and error, the
-        “actually — do it this way,” and polish it into something you can depend
-        on. Playful by nature, refined by discipline.
-      </p>
-      <blockquote class="founder-note">
-        I built fidget because I couldn't stop fidgeting with my own setup — and
-        the best of that work shouldn't have to be rebuilt by everyone, every
-        time.
-        <cite>— Aaron, Fidget Softworks</cite>
-      </blockquote>
-    </section>
-
-    <section class="prose">
-      <h2>Where it's going</h2>
-      <p>
-        For now, fidget is small and sharp: a few excellent contexts, proving a
-        simple idea — that curated context is worth installing. Where it grows
-        from here depends on what proves genuinely good. The horizon is a
-        trusted home for context across every domain. We'll earn it one context
-        at a time.
-      </p>
-    </section>
-
-    <section class="about-cta">
-      <h2 class="section-title">Start fidgeting</h2>
-      ${commandBox(model.addCommand, { label: "Add the marketplace", size: "lg" })}
-      <a class="about-browse" href="${href("/#plugins")}">Browse the catalog →</a>
-    </section>
-  </div>
-</article>`;
-
-  return page({
-    title: "About — fidget",
-    description:
-      "fidget turns hard-won expertise into context you can install in one line. A curated marketplace of contexts for Claude Code.",
-    canonical: SITE_URL + "/about/",
-    body,
-  });
-}
-
 /** The Services page's email button, with the subject line filled in. */
 function emailButton() {
   const mailto = `mailto:${SERVICES_EMAIL}?subject=${encodeURIComponent("A project with fidget")}`;
@@ -853,12 +672,6 @@ async function build() {
   // Landing page.
   await writeFile(join(DIST_DIR, "index.html"), landingPage(model));
 
-  // About page (hidden behind SHOW_ABOUT for now).
-  if (SHOW_ABOUT) {
-    await mkdir(join(DIST_DIR, "about"), { recursive: true });
-    await writeFile(join(DIST_DIR, "about", "index.html"), aboutPage(model));
-  }
-
   // Services page.
   await mkdir(join(DIST_DIR, "services"), { recursive: true });
   await writeFile(join(DIST_DIR, "services", "index.html"), servicesPage(model));
@@ -888,8 +701,7 @@ async function build() {
 function sitemap(model) {
   const urls = [
     `${SITE_URL}/`,
-    ...(LINK_SERVICES ? [`${SITE_URL}/services/`] : []),
-    ...(SHOW_ABOUT ? [`${SITE_URL}/about/`] : []),
+    `${SITE_URL}/services/`,
     ...model.plugins.map((p) => `${SITE_URL}/plugins/${p.slug}/`),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
