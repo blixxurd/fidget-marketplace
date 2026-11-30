@@ -56,6 +56,35 @@
       ]
     },
     {
+      "name": "design-clone",
+      "source": {
+        "source": "git-subdir",
+        "url": "blixxurd/fidget-plugins",
+        "path": "plugins/design-clone"
+      },
+      "description": "Rebuild a website's look and feel, visually only. After one question it reads the site, names the design tokens and rebuilds the pages section by section, checking each against the original at desktop and mobile widths, then hands you one review on a side-by-side compare page and a style guide. Placeholder images, logo and copy; never the brand's name or the site's code.",
+      "category": "Tools",
+      "license": "MIT",
+      "keywords": [
+        "design",
+        "frontend",
+        "css",
+        "design-tokens",
+        "style-guide",
+        "visual-diff"
+      ],
+      "provides": [
+        "skill"
+      ],
+      "howToUse": [
+        "Install it with the commands above, inside Claude Code. You need Node 20+ and Google Chrome.",
+        "Run /design-clone:clone <url> [small|medium|large] [html|react] [./clone-N], or ask Claude to make a page look like a site. Anything you leave out is asked once, with defaults.",
+        "It reads the site's key pages, picks the colors, type and spacing, and builds each section until it matches the original's screenshot at 1440 and 390 px, without stopping to ask.",
+        "At the end you get one review: a localhost page showing the original and the clone side by side, with scores and what still differs. Send changes with /design-clone:revise <what to change>.",
+        "You keep the build, tokens.css and an HTML style guide. Images, logo and copy are placeholders, social icons come from a standard set, and it stops at any CAPTCHA or bot check."
+      ]
+    },
+    {
       "name": "autonomous-developer",
       "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/autonomous-developer" },
       "description": "Plans, builds and ships new software projects the way a good developer builds them: a gameplan and one approval, then a walking skeleton, proven commits, an independent review and a written report.",
