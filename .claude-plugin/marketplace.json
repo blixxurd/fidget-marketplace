@@ -85,6 +85,35 @@
       ]
     },
     {
+      "name": "image-scout",
+      "source": {
+        "source": "git-subdir",
+        "url": "blixxurd/fidget-plugins",
+        "path": "plugins/image-scout"
+      },
+      "description": "Find real, watermark-free photos for a site or blog post. Ask for an image, or point it at a page full of placeholders: it searches Google and Bing Images in a Chrome window of its own at a person's pace, drops stock-agency results, checks each pick up close for watermarks and signatures, then saves the images into your project, fills the placeholders with alt text and lists every image's source page.",
+      "category": "Tools",
+      "license": "MIT",
+      "keywords": [
+        "images",
+        "photos",
+        "watermark",
+        "image-search",
+        "blog",
+        "placeholders"
+      ],
+      "provides": [
+        "skill"
+      ],
+      "howToUse": [
+        "Install it with the commands above, inside Claude Code. You need Node 20+ and Google Chrome.",
+        "Run /image-scout:find with what you need, such as a moody hero for a coffee roastery, or ask Claude to fill the placeholder images on a page or post.",
+        "It searches Google and Bing Images in a Chrome window of its own, parked at the edge of your screen. If a CAPTCHA or consent page comes up, the window moves to the middle with a notification for you to answer it; it never clicks one itself.",
+        "Claude reads a contact sheet for each image, looks at its choice large and at its corners enlarged, and skips anything with a watermark, a signature or a stock-agency credit.",
+        "You get the files in your images folder, the placeholders pointed at them, and image-sources.json listing each image's source page. Watermark-free doesn't mean free to use: check each license before you publish."
+      ]
+    },
+    {
       "name": "autonomous-developer",
       "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/autonomous-developer" },
       "description": "Plans, builds and ships new software projects the way a good developer builds them: a gameplan and one approval, then a walking skeleton, proven commits, an independent review and a written report.",
