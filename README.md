@@ -31,6 +31,8 @@ installing a plugin pulls its folder from that repo.
 |---|---|---|
 | `autonomous-developer` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/autonomous-developer) (`plugins/autonomous-developer/`) | Plans, builds and ships new projects: a gameplan and one approval, then a walking skeleton, proven commits, an independent review and a written report. |
 | `context-skill-builder` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/context-skill-builder) (`plugins/context-skill-builder/`) | Researches a field, has three skeptics fact-check every claim, and packages the survivors as a new reference plugin. |
+| `design-clone` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/design-clone) (`plugins/design-clone/`) | Rebuilds a website's look and feel, visually only: its design tokens, components and pages, checked against the original side by side. |
+| `image-scout` | [`blixxurd/fidget-plugins`](https://github.com/blixxurd/fidget-plugins/tree/main/plugins/image-scout) (`plugins/image-scout/`) | Goes and gets the images you ask for from Google and Bing Images, skips watermarked and stock-agency ones, and lists where each came from. |
 
 ## Website
 
