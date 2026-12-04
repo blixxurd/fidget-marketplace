@@ -15,6 +15,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = resolve(__dirname, "..");
 const ROOT_DIR = resolve(SITE_DIR, "..");
 const CATALOG_PATH = join(ROOT_DIR, ".claude-plugin", "marketplace.json");
+// The tags a plugin may carry, in display order: see tags.json.
+const TAGS_PATH = join(SITE_DIR, "tags.json");
 const ASSETS_DIR = join(SITE_DIR, "assets");
 const DIST_DIR = join(SITE_DIR, "dist");
 
@@ -77,7 +79,7 @@ async function exists(path) {
  * (slugs, source URLs, install commands, trust signals) so authors only ever
  * edit marketplace.json.
  */
-function normalize(catalog) {
+function normalize(catalog, vocabulary) {
   const marketplaceName = catalog.name || "fidget";
   const ownerName = catalog.owner?.name || "";
   const ownerUrl = catalog.owner?.url || "";
@@ -93,8 +95,9 @@ function normalize(catalog) {
     const sourceUrl = githubSourceUrl(p.source) || p.homepage || "";
     const isOfficial =
       !!ownerHandle && repo.toLowerCase().startsWith(ownerHandle + "/");
-    // Tags: explicit `tags`/`keywords` if the author provides them, else none.
-    const tags = (p.tags || p.keywords || []).filter(Boolean);
+    // Tags: the entry's `tags`, each one from tags.json (checked in checkTags).
+    // `keywords` are free search terms for Claude Code and aren't shown.
+    const tags = (p.tags || []).map((slug) => vocabulary.find((t) => t.slug === slug)).filter(Boolean);
     // Component types this plugin ships (skill, command, hook, agent, …).
     const provides = (p.provides || []).filter(Boolean).map(String);
     return {
@@ -103,6 +106,7 @@ function normalize(catalog) {
       description: p.description || "",
       summary: p.summary || firstSentence(p.description || ""),
       category: p.category || "",
+      categorySlug: slugify(p.category || ""),
       tags,
       provides,
       license: p.license || "",
@@ -117,6 +121,8 @@ function normalize(catalog) {
   });
 
   const categories = [...new Set(plugins.map((p) => p.category).filter(Boolean))].sort();
+  // The topics worth a filter: the tags at least one plugin carries.
+  const topics = vocabulary.filter((t) => plugins.some((p) => p.tags.includes(t)));
 
   return {
     marketplaceName,
@@ -127,7 +133,27 @@ function normalize(catalog) {
     addCommand: `/plugin marketplace add ${marketplaceUrl}`,
     plugins,
     categories,
+    topics,
   };
+}
+
+/**
+ * Every plugin carries one to three tags, each from tags.json, none twice. The
+ * build stops on anything else, so the filters can't drift into one-off tags.
+ */
+function checkTags(catalog, vocabulary) {
+  const known = new Set(vocabulary.map((t) => t.slug));
+  const problems = [];
+  for (const p of catalog.plugins || []) {
+    const tags = p.tags;
+    if (!Array.isArray(tags) || tags.length < 1 || tags.length > 3) {
+      problems.push(`${p.name}: needs one to three tags from site/tags.json`);
+      continue;
+    }
+    for (const t of tags) if (!known.has(t)) problems.push(`${p.name}: "${t}" isn't a tag in site/tags.json`);
+    if (new Set(tags).size !== tags.length) problems.push(`${p.name}: a tag is listed twice`);
+  }
+  if (problems.length) throw new Error(`tags:\n  ${problems.join("\n  ")}`);
 }
 
 /**
@@ -253,10 +279,16 @@ function commandBox(command, { label = "", size = "md" } = {}) {
 </div>`;
 }
 
+/** The landing page filtered to one topic. */
+function topicHref(slug) {
+  return href(`/?tag=${encodeURIComponent(slug)}#plugins`);
+}
+
+/** Tag links: each opens the catalog filtered to that topic. */
 function tagPills(tags) {
   if (!tags.length) return "";
   return `<ul class="tags">${tags
-    .map((t) => `<li class="tag">${esc(t)}</li>`)
+    .map((t) => `<li><a class="tag" href="${esc(topicHref(t.slug))}" data-tag="${esc(t.slug)}" title="${esc(t.about)}">${esc(t.label)}</a></li>`)
     .join("")}</ul>`;
 }
 
@@ -302,7 +334,7 @@ function pluginIcon(name) {
 function pluginCard(p) {
   return `<article class="card" data-name="${esc(p.name.toLowerCase())}" data-desc="${esc(
     p.description.toLowerCase()
-  )}" data-category="${esc(p.category)}" data-tags="${esc(p.tags.join(" ").toLowerCase())}">
+  )}" data-category="${esc(p.categorySlug)}" data-tags="${esc(p.tags.map((t) => t.slug).join(" "))}">
   <a class="card-link" href="${esc(href(`/plugins/${p.slug}/`))}">
     <div class="card-head">
       ${pluginIcon(p.name)}
@@ -312,8 +344,8 @@ function pluginCard(p) {
     </div>
     <p class="card-desc">${esc(p.summary || p.description)}</p>
     ${typeBadges(p.provides)}
-    ${tagPills(p.tags.slice(0, 3))}
   </a>
+  ${tagPills(p.tags)}
   ${commandBox(p.installCommand, { size: "sm" })}
 </article>`;
 }
@@ -321,14 +353,23 @@ function pluginCard(p) {
 function landingPage(model) {
   const count = model.plugins.length;
   const countLabel = count === 1 ? "1 plugin" : `${count} plugins`;
-  const chips = model.categories.length
-    ? `<div class="chips" id="chips">
-        <button class="chip is-active" data-filter="all" type="button">All</button>
-        ${model.categories
-          .map((c) => `<button class="chip" data-filter="${esc(c)}" type="button">${esc(c)}</button>`)
-          .join("")}
-      </div>`
-    : "";
+  // Two filters, by type (category) and by topic (tag), combined. Each is a
+  // row of buttons with its own "All"; app.js keeps the choice in the address
+  // (?category=tools&tag=search), so a filtered view can be linked to.
+  const chipRow = (facet, label, items) =>
+    items.length
+      ? `<div class="chips" role="group" aria-label="${esc(label)}" data-facet="${esc(facet)}">
+          <span class="chips-label">${esc(label)}</span>
+          <button class="chip is-active" data-value="" type="button" aria-pressed="true">All</button>
+          ${items
+            .map((i) => `<button class="chip" data-value="${esc(i.value)}" type="button" aria-pressed="false"${i.title ? ` title="${esc(i.title)}"` : ""}>${esc(i.label)}</button>`)
+            .join("")}
+        </div>`
+      : "";
+  const chips = `<div class="filters" id="filters">
+      ${chipRow("category", "Type", model.categories.map((c) => ({ value: slugify(c), label: c })))}
+      ${chipRow("tag", "Topic", model.topics.map((t) => ({ value: t.slug, label: t.label, title: t.about })))}
+    </div>`;
 
   const body = `
 <section class="hero">
@@ -347,10 +388,11 @@ function landingPage(model) {
       <h2 class="section-title">Browse ${esc(countLabel)}</h2>
     </div>
     ${chips}
+    <p class="filter-status" id="filter-status" aria-live="polite"></p>
     <div class="grid" id="grid">
       ${model.plugins.map(pluginCard).join("\n")}
     </div>
-    <p class="empty" id="empty" hidden>No plugins match.</p>
+    <p class="empty" id="empty" hidden>No plugins match. <button class="link-btn" id="clear-filters" type="button">Show all plugins</button></p>
   </div>
 </section>`;
 
@@ -365,7 +407,14 @@ function landingPage(model) {
 }
 
 function detailPage(model, p) {
-  const related = model.plugins.filter((o) => o.slug !== p.slug).slice(0, 3);
+  // The plugins that share the most tags with this one, then catalog order.
+  const shared = (o) => o.tags.filter((t) => p.tags.includes(t)).length;
+  const related = model.plugins
+    .filter((o) => o.slug !== p.slug)
+    .map((o, i) => ({ o, i, n: shared(o) }))
+    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .slice(0, 3)
+    .map((x) => x.o);
   const relatedBlock = related.length
     ? `<section class="related">
         <h2 class="section-title">More from the catalog</h2>
@@ -653,7 +702,9 @@ async function build() {
     throw new Error(`Could not read catalog at ${CATALOG_PATH}`);
   });
   const catalog = JSON.parse(raw);
-  const model = normalize(catalog);
+  const vocabulary = JSON.parse(await readFile(TAGS_PATH, "utf8")).tags;
+  checkTags(catalog, vocabulary);
+  const model = normalize(catalog, vocabulary);
 
   // Clean slate.
   await rm(DIST_DIR, { recursive: true, force: true });

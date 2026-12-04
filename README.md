@@ -52,11 +52,17 @@ shows up on the site. See [`site/README.md`](site/README.md) for details.
      "name": "<plugin-name>",
      "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/<plugin-name>" },
      "description": "<one-line storefront>",
-     "category": "Expertise"
+     "category": "Expertise",
+     "tags": ["websites", "search"]
    }
    ```
-   `category` is `Expertise` for a reference and `Tools` for anything that does work; each
-   value becomes a filter chip on fidget.io.
+   `category` says what kind of plugin it is: `Expertise` for a reference, `Tools` for anything
+   that does work. `tags` say what it's for: one to three areas of work, from the list in
+   [`site/tags.json`](site/tags.json). A tag names something a person would browse for, never a
+   feature, a vendor, a file format or the plugin's own name. Add a tag to that list only when a
+   plugin fits none of them and other plugins could share it. The site build fails on a tag
+   that isn't listed. Both become filters on fidget.io. `keywords`, if you add them, are free
+   search terms for Claude Code; the site doesn't show them.
    Keep the `name` the same as the `name` in that folder's `plugin.json` where you can. People
    install by the catalog `name`, but the plugin's commands are prefixed with its `plugin.json`
    name: `autonomous-developer` installs a plugin named `dev`, so its commands read `/dev:plan`.

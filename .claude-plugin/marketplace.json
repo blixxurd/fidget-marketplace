@@ -8,6 +8,7 @@
       "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/agent-harness" },
       "description": "Cited reference for building agent harnesses: the agentic loop, tool design, context/memory, permissions/sandboxing, subagents, resilience, observability, and evals.",
       "category": "Expertise",
+      "tags": ["ai-agents", "coding"],
       "license": "MIT",
       "keywords": ["agents", "agent-sdk", "harness", "tools", "context-engineering", "evals"],
       "provides": ["skill"]
@@ -17,6 +18,7 @@
       "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/technical-seo" },
       "description": "Cited reference for technical SEO: crawling and indexing (robots.txt, noindex, canonicalization, crawl budget), JavaScript rendering and Core Web Vitals, site architecture and internal linking, structured data, migrations and hreflang, on-page and content, and diagnosing indexing problems in Search Console. Every claim traced to a primary source (Google Search Central, web.dev, Chrome DevRel) and 3-vote adversarially verified.",
       "category": "Expertise",
+      "tags": ["search", "websites"],
       "license": "MIT",
       "keywords": ["technical-seo", "seo", "google-search", "core-web-vitals", "structured-data", "reference", "context-engineering"],
       "provides": ["skill"]
@@ -26,6 +28,7 @@
       "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/web-accessibility" },
       "description": "Cited reference for building web pages and apps that meet WCAG 2.2 AA and work with assistive technology: conformance and the law (ADA Title II, Section 508, the European Accessibility Act), semantic HTML and landmarks, ARIA and live regions, keyboard and focus, forms and authentication, contrast and motion, images and media, and testing and audits. Every claim traced to a primary source (W3C WCAG and WAI, the WHATWG HTML Standard, regulators' own texts) and 3-vote adversarially verified.",
       "category": "Expertise",
+      "tags": ["accessibility", "websites"],
       "license": "MIT",
       "keywords": ["web-accessibility", "wcag", "a11y", "aria", "assistive-technology", "reference", "context-engineering"],
       "provides": ["skill"]
@@ -35,6 +38,7 @@
       "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/ai-search" },
       "description": "Cited reference for how AI crawlers, AI search features and AI assistants find, use and cite websites, and how a site controls that: AI crawler user agents and robots.txt tokens, snippet controls, Google AI Overviews and AI Mode, how ChatGPT, Claude, Perplexity and Copilot cite sources, llms.txt and AI-preference standards, what the GEO research measured, and measuring AI referrals and crawler traffic. Every claim traced to a primary source (vendors' own crawler docs, Google Search Central, the IETF and EU texts) and 3-vote adversarially verified.",
       "category": "Expertise",
+      "tags": ["search", "websites"],
       "license": "MIT",
       "keywords": ["ai-search", "ai-crawlers", "robots-txt", "ai-overviews", "llms-txt", "geo", "reference"],
       "provides": ["skill"]
@@ -44,6 +48,7 @@
       "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/context-skill-builder" },
       "description": "Research a topic, fact-check every claim with three independent skeptics, and turn the survivors into a cited, LLM-navigable context-skill: a pre-joined manifest, anchored guide, provenance chain with every vote kept, and a validator. Ships the research and verification briefs, the build pipeline and a born-green repo skeleton.",
       "category": "Tools",
+      "tags": ["ai-agents", "research"],
       "license": "MIT",
       "keywords": ["context-engineering", "skills", "research", "fact-checking", "provenance", "llm-navigable"],
       "provides": ["skill", "command", "hook"],
@@ -64,6 +69,7 @@
       },
       "description": "Rebuild a website's look and feel, visually only. After one question it reads the site, names the design tokens and rebuilds the pages section by section, checking each against the original at desktop and mobile widths, then hands you one review on a side-by-side compare page and a style guide. Placeholder images, logo and copy; never the brand's name or the site's code.",
       "category": "Tools",
+      "tags": ["design", "websites"],
       "license": "MIT",
       "keywords": [
         "design",
@@ -93,6 +99,7 @@
       },
       "description": "Goes and gets the images you ask for, from Google and Bing Images. Tell Claude what you want, one picture or a whole set, and it searches in a Chrome window of its own at a person's pace, skips watermarked and stock-agency results, checks each pick up close, and saves the files with a list of where every image came from. Point it at a page with placeholder images and it fills those in too.",
       "category": "Tools",
+      "tags": ["images"],
       "license": "MIT",
       "keywords": [
         "images",
@@ -118,6 +125,7 @@
       "source": { "source": "git-subdir", "url": "blixxurd/fidget-plugins", "path": "plugins/autonomous-developer" },
       "description": "Plans, builds and ships new software projects the way a good developer builds them: a gameplan and one approval, then a walking skeleton, proven commits, an independent review and a written report.",
       "category": "Tools",
+      "tags": ["coding"],
       "license": "MIT",
       "keywords": ["planning", "scaffolding", "tdd", "code-review", "autonomous", "commit-gate"],
       "provides": ["skill", "agent"],

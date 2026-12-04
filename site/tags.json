@@ -1,0 +1,13 @@
+{
+  "about": "The tags a plugin can carry in marketplace.json, in the order fidget.io shows them. A tag names an area of work someone would browse for: never a feature, a vendor, a file format or the plugin's own name. Each plugin takes one to three; the site build fails on any tag not listed here. Add one only when a plugin fits none of these and other plugins could share it.",
+  "tags": [
+    { "slug": "websites", "label": "Websites", "about": "Building, running and improving websites" },
+    { "slug": "search", "label": "Search & SEO", "about": "Getting found in search engines and AI answers" },
+    { "slug": "accessibility", "label": "Accessibility", "about": "Making what you build work for everyone, including people with disabilities" },
+    { "slug": "design", "label": "Design", "about": "Visual design, UI and design systems" },
+    { "slug": "images", "label": "Images", "about": "Finding and working with images" },
+    { "slug": "ai-agents", "label": "AI & agents", "about": "Building agents, skills and other software on AI models" },
+    { "slug": "coding", "label": "Coding", "about": "Writing, testing, reviewing and shipping software" },
+    { "slug": "research", "label": "Research", "about": "Finding, checking and citing sources" }
+  ]
+}

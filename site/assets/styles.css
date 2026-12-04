@@ -22,6 +22,10 @@
 
 * { box-sizing: border-box; }
 
+/* The hidden attribute wins over any display rule (a filtered-out .card is
+   display:flex otherwise, and would stay on screen). */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -263,12 +267,42 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
+.filters { margin-bottom: 24px; }
+/* Jumps to the catalog (/#plugins, a tag link) land below the sticky header. */
+#plugins, .filters { scroll-margin-top: 76px; }
 .chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 24px;
 }
+.chips + .chips { margin-top: 10px; }
+.chips-label {
+  width: 52px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+.filter-status {
+  margin: -8px 0 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.filter-status:empty { display: none; }
+.link-btn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-btn:hover { text-decoration-color: var(--accent); }
 .chip {
   border: 1px solid var(--border);
   background: var(--bg-elev);
@@ -280,7 +314,11 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
   transition: all 0.15s;
 }
-.chip:hover { color: var(--text); border-color: var(--border); }
+.chip:hover { color: var(--text); border-color: var(--accent-line); }
+.chip:focus-visible, .tag:focus-visible, .link-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .chip.is-active {
   background: var(--accent-soft);
   border-color: var(--accent-line);
@@ -370,6 +408,7 @@ a { color: inherit; text-decoration: none; }
   padding: 0;
   margin: 0 0 14px;
 }
+.tags li { display: flex; }
 .tag {
   font-size: 0.76rem;
   color: var(--text-muted);
@@ -377,6 +416,13 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--border-soft);
   border-radius: 6px;
   padding: 3px 9px;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.tag:hover { color: var(--text); border-color: var(--accent-line); }
+.tag.is-active {
+  color: var(--text);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
 }
 
 /* Component-type badges — what a plugin ships (skill/command/hook/…). */
@@ -766,5 +812,6 @@ a { color: inherit; text-decoration: none; }
   .detail-side { position: static; }
   .hero { padding: 60px 0 40px; }
   .browse-head { flex-direction: column; align-items: stretch; }
+  .chips-label { width: 100%; }
   .offers { grid-template-columns: 1fr; }
 }

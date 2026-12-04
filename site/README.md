@@ -11,7 +11,7 @@ The single source of truth is [`../.claude-plugin/marketplace.json`](../.claude-
 
 ```
 dist/
-  index.html                     # landing + searchable plugin grid
+  index.html                     # landing + the plugin grid, filtered by type and topic
   services/index.html            # services page (linked from the header; email CTA)
   plugins/<slug>/index.html      # one detail page per plugin
   marketplace.json               # the catalog, republished as-is
@@ -48,8 +48,21 @@ The catalog is intentionally minimal; the build derives the rest:
 | **Official** status | the GitHub repo owned by the marketplace owner's GitHub handle |
 
 Optional per-plugin fields the build will use if present: `category`,
-`tags` (or `keywords`), `summary`, `homepage`. `category` values automatically
-become filter chips on the landing page.
+`summary`, `homepage`.
+
+## Tags and filters
+
+Every plugin carries one to three `tags`, each from [`tags.json`](tags.json),
+which also holds each tag's label and order. The build stops on a missing tag,
+an unknown one, or more than three, so the filters can't drift into one-off
+tags. `keywords` are free search terms for Claude Code and aren't shown.
+
+The landing page filters by **Type** (the `category` values) and **Topic** (the
+tags any plugin carries), together. The choice lives in the address:
+`/?category=tools&tag=websites`. Every tag on a card or plugin page links to
+`/?tag=<slug>#plugins`, the catalog filtered to that topic. A plugin page's
+"More from the catalog" leads with the plugins that share its tags. Filtering
+needs JavaScript; without it every plugin shows.
 
 ## Deploy (fidget.io)
 
